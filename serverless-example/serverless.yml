@@ -1,0 +1,29 @@
+org: fe23devs
+service: serverless-example
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: eu-north-1
+  iam:
+    role: arn:aws:iam::024848481193:role/BasicLambdaRole
+
+functions:
+  GetInsults:
+    handler: functions/GetInsults/index.handler
+    events:
+      - httpApi:
+          path: /api/insults
+          method: GET
+  GetInsultById:
+    handler: functions/GetInsultById/index.handler
+    events:
+      - httpApi:
+          path: /api/insults/{id}
+          method: GET
+  PostInsult:
+    handler: functions/PostInsult/index.handler
+    events:
+      - httpApi:
+          path: /api/insults
+          method: POST
